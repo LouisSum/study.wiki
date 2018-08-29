@@ -61,17 +61,18 @@
 那么，`image`在registry或者本地是如何存储的呢？
 `registry v2 api`提供了诸多方法来实现image的拉取、上传、删除，以及所涉及的认证、授权等，如下表所示。其`rootdirectory`可在registry的config.yml中配置，如`/var/lib/registry`，端口号设为`5000`。
 
-|                  方法                    |               路径           |                         描述                           |
-|                  :------:                    |               :------:         |                        :------:                          |
-|                  GET                      |                /v2/            |                       V2验证                       |
-|                  GET             |  /v2/\<name\>/tags/list    |	    通过name获取tag列表 | 
-|GET | /v2/\<name\>/manifests/\<tag\>           |  通过name和tag获取manifest |
-|PUT | 	/v2/\<name\>/manifests/\<tag\>	|通过name和tag提交manifest      |
-|DELETE |	/v2/\<name\>/manifests/\<tag\>|	通过name和tag删除manifest|
+|                  方法                    |               路径           |                 描述              |            |
+|                :------:                  |             :------:        |                 :------:          |                       |
+|                  GET                      |             /v2/           |                   V2验证           |
+|                  GET                      |  /v2/\<name\>/tags/list    |	    通过name获取tag列表       | 
+|GET         | /v2/\<name\>/manifests/\<tag\>                            |  通过name和tag获取manifest         |
+|PUT          | 	/v2/\<name\>/manifests/\<tag\>	                |通过name和tag提交manifest      |
+|DELETE       |	/v2/\<name\>/manifests/\<tag\>               |	通过name和tag删除manifest                        |
 |GET | /v2/\<name\>/blobs/\<digest\>           |  通过name和digest获取数据 |
 |POST | 	/v2/\<name\>/blob/\<digest\>	|通过name和digest启动上传可恢复数据     |
 |DELETE |	/v2/\<name\>/blob/\<digest\>|	通过name和digest删除数据|
-|…                                   |	           …              |	                                              …              | 
+|…                                   |	           …              |	                      …              |
+ 
 切换到image存储的目录下，不难发现，每个tag包含image的`digest`，link文件里写入的也是sha256。相当于每个tag都是一个简版image，一个具有多tag的image包括多个{+相互关联+}的image。
 
 ```tree
